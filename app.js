@@ -460,6 +460,7 @@ function renderEdList() {
 function renderThumbs() {
   const wrap = $("#edImages");
   wrap.replaceChildren();
+  wrap.className = "collage n" + ed.images.length;
   ed.images.forEach((im, i) => {
     const img = el("img", {
       alt: "Attached photo",
@@ -468,7 +469,7 @@ function renderThumbs() {
       onclick: () => { if (img.src) openLightbox(img.src); },
     });
     wrap.append(
-      el("div", { class: "thumb" },
+      el("div", { class: "tile" },
         img,
         el("button", {
           type: "button", class: "x", "aria-label": "Remove photo", html: ICON_X,
