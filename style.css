@@ -217,16 +217,20 @@ dialog::backdrop { background: rgba(0, 0, 0, .75); backdrop-filter: blur(6px); }
 .li .rm:hover { opacity: 1; background: rgba(0, 0, 0, .08); }
 .add-item { margin: 6px 0 0 30px; font-weight: 800; font-size: 14px; opacity: .65; }
 
-/* photo collage inside the open note (photos keep their own shape, no cropping) */
-.collage { columns: 2; column-gap: 6px; margin-top: 12px; }
+/* photo gallery (small collage) inside the open note */
+.collage { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: 112px; gap: 4px; margin-top: 12px; }
 .collage:empty { display: none; }
-.collage.n1 { columns: 1; }
-.tile { position: relative; break-inside: avoid; margin-bottom: 6px; overflow: hidden; border-radius: 14px; background: rgba(0, 0, 0, .1); }
-.tile img { display: block; width: 100%; height: auto; min-height: 90px; cursor: zoom-in; }
+.tile { position: relative; grid-column: span 2; overflow: hidden; border-radius: 12px; background: rgba(0, 0, 0, .1); }
+.tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; cursor: zoom-in; }
 .tile .x {
-  position: absolute; top: 6px; right: 6px; width: 26px; height: 26px; border-radius: 50%;
+  position: absolute; top: 5px; right: 5px; width: 24px; height: 24px; border-radius: 50%;
   background: rgba(0, 0, 0, .75); color: #fff; display: grid; place-items: center;
 }
+.collage.n1 .tile { grid-column: span 6; grid-row: span 2; }
+.collage.n1 .tile img { object-fit: contain; }
+.collage.n2 .tile, .collage.n4 .tile, .collage.n5 .tile { grid-column: span 3; }
+.collage.n3 .tile:first-child { grid-column: span 4; grid-row: span 2; }
+.collage.n5 .tile:first-child { grid-row: span 2; }
 .ed-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
 .photo-btn {
   display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; border-radius: 12px;
